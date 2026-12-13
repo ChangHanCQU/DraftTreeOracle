@@ -1,26 +1,31 @@
-# How Far Can Draft Trees Go?
-### Establishing and Approaching the Throughput Oracle in Speculative Decoding
+<h1 align="center">How Far Can Draft Trees Go?</h1>
+<p align="center"><strong>Establishing and Approaching the Throughput Oracle in Speculative Decoding</strong></p>
 
-**AAAI 2027 · Main Track** &nbsp; · &nbsp; Chongqing University
+<p align="center">
+  Chang Han<sup>*</sup> · Yijie Hu<sup>*</sup> · Wenhan Yu<sup>†</sup> · Songtao Guo<sup>†</sup> · Ziyu Cheng · JingLing Liu<br>
+  Chongqing University &nbsp; · &nbsp; <strong>AAAI 2027</strong><br>
+  <sup>*</sup> Equal contribution &nbsp; <sup>†</sup> Corresponding authors
+</p>
 
-Chang Han\*, Yijie Hu\*, Wenhan Yu†, Songtao Guo†, Ziyu Cheng, JingLing Liu  
-\* Equal contribution &nbsp; · &nbsp; † Corresponding authors
+<p align="center">
+  <a href="https://changhancqu.github.io/DraftTreeOracle/"><strong>Project page</strong></a> &nbsp; | &nbsp;
+  <a href="paper.pdf">Paper &amp; appendices</a> &nbsp; | &nbsp;
+  <a href="https://changhancqu.github.io/DraftTreeOracle/#example">Interactive demo</a> &nbsp; | &nbsp;
+  <a href="https://changhancqu.github.io/DraftTreeOracle/?lang=zh#example">中文动画</a> &nbsp; | &nbsp;
+  <a href="#citation">Citation</a>
+</p>
 
-[Project page](https://changhancqu.github.io/DraftTreeOracle/) · [Extended paper with appendices](paper.pdf) · [One update in Python](oracle.py) · [BibTeX](citation.bib)
+[![Animated example of draft tree growth, verification and throughput](preview.gif)](https://changhancqu.github.io/DraftTreeOracle/#example)
 
-A larger draft tree can commit more tokens and still slow decoding down. Which branches earn back the time they cost?
+*Illustrative example. [Explore all seven animations](https://changhancqu.github.io/DraftTreeOracle/#example) or open `index.html` locally.*
+
+## Overview
+
+**A tree can commit more tokens per step and still decode more slowly.** What matters is how many tokens it commits per second.
 
 We use a verification record and a device-time model to find the highest-throughput legal tree for each recorded state. This offline Oracle tells us how much room there is to improve. For deployment, we optimize one tree topology across states and reuse it throughout decoding. Across three models and five workloads on H800, this frozen tree improved throughput over native EAGLE-3 by **9.2% on average** and **up to 24.4%** (Appendix H.5).
 
-## Watch the tree grow
-
-[Play the animation](https://changhancqu.github.io/DraftTreeOracle/#example) in English or [中文](https://changhancqu.github.io/DraftTreeOracle/?lang=zh#example). You can also open `index.html` offline. Drag the timeline to pause on a calculation, replay a chapter, or select half speed.
-
-Follow two continuations of “I’d like to drink …” through a worked example. A single verification pass can commit several tokens along one path. The word “with” has a different chance of being committed after “tea” than after “coffee”. Watch each path add to the expected token count, then compare how long the three trees take. The tree that commits the most tokens per loop falls behind once we count time.
-
-The **Oracle** chapter shows how a faster tree sets a new target. **Sharing** changes the words while keeping the ranked positions in view. **Portfolio** switches from illustrative numbers to the offline comparison in Appendix H.14.
-
-## A numerical example in Python
+## Quick start
 
 [oracle.py](oracle.py) illustrates **one Dinkelbach update** from Section 4.2, using three fixed examples. It runs with Python 3 and the standard library. All inputs below are illustrative.
 
@@ -38,11 +43,11 @@ At the same decoding state, suppose each tree has the following expected progres
 
 Tree B has the largest surplus, so its rate becomes the next target. For example, 2.34 − 192 × 0.0115 = 0.132 tokens. In the second half of **Oracle**, watch the largest surplus fall to zero.
 
-The example starts from given scores. The paper describes how to obtain them and how to search legal trees. This repository contains the worked example only. It does not include the experimental solver or reproduce the hardware benchmarks.
+This release includes the worked example with fixed inputs. See Section 4.2 for the full optimization method.
 
 
 
-## Reading guide
+## Where to find the details
 
 | Question | Where to look |
 |---|---|

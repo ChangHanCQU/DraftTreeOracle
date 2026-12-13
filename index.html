@@ -111,23 +111,37 @@ main,header,footer{max-width:1280px;padding-inline:clamp(16px,5vw,80px)}
 footer{padding-bottom:36px;color:var(--muted);font-size:13px}
 @media(max-width:800px){.summary,.read{grid-template-columns:1fr}.stats{border:0;padding:0}.summary{gap:20px}.hero{padding:32px 0}.lab article{padding:19px}.authors{font-size:16px}.plot svg{max-width:335px}header,nav{gap:14px}header{font-size:14px}.row{gap:10px}.summary p{font-size:20px}#explain{min-height:0}.actions a{padding:10px 12px}}
 @media(max-width:480px){nav{display:none}.switch button{font-size:13px}.actions a{font-size:14px}.read a{font-size:15px}.lab article{padding:16px}.plot{padding:15px 8px}pre{font-size:13px;padding:14px}section{padding:30px 0}.stats strong{font-size:37px}}
+body{background:linear-gradient(180deg,#eff7f5 0,#fff 420px);font-family:Inter,'Segoe UI',Arial,sans-serif}
+header{padding-block:15px;font-size:14px;color:#25515b}
+header nav{gap:19px}header strong{font-size:14px}.venue{font-weight:700;color:#006858;letter-spacing:.045em}
+.hero{padding:12px 0 6px;text-align:center;border:0}
+.hero h1{font:700 clamp(35px,4.4vw,58px)/1.08 'Segoe UI',Arial,sans-serif;letter-spacing:-.052em;margin:0 0 8px}
+.hero .subtitle{font:500 clamp(19px,2vw,26px)/1.22 'Segoe UI',Arial,sans-serif;max-width:100%;color:#284c5c;letter-spacing:-.025em}
+.authors,.actions{justify-content:center}.authors{margin:16px auto 0;gap:0 16px;font-weight:500;color:#076957}
+.hero small{font-size:13px}.actions{margin-top:13px;gap:8px}.actions a{border-radius:24px;padding:8px 16px;background:white;font-size:14px}
+#example{padding-top:6px}.guidebar{margin-bottom:4px}#tabs{margin:4px 0 0}.cinema{box-shadow:0 12px 30px #173e4f0c}
+#question,.read h2,#cite h2{font-family:'Segoe UI',Arial,sans-serif;font-weight:650;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.03em}
+.topic{padding-block:14px}#caption{min-height:84px}.summary p{font:18px/1.65 'Segoe UI',Arial,sans-serif}
+#guideLabel{font-size:11px}#language{font-size:13px;padding:4px 11px}
+#under{font-size:13px}.read{padding-top:22px}
+@media(max-width:740px){header{padding-block:10px}header nav{display:none}.hero{padding-top:7px}.authors{font-size:14px;gap:1px 9px;margin-top:9px}.actions a{font-size:13px;padding:7px 11px}.hero h1{font-size:clamp(26px,6.4vw,36px)}.hero .subtitle{font-size:17px}.hero small{font-size:11px}.venue,header strong{font-size:12px}.venue em{display:none}.actions{gap:6px;margin-top:9px}.actions a:nth-child(3){display:none}#example{padding-top:10px}#tabs{margin-bottom:7px}#question{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
 <strong><svg aria-hidden="true" width="29" height="26" viewBox="0 0 30 28" fill="#006858"><path d="M4 14L15 5L26 3M4 14L15 22M15 5L26 14" stroke="#006858" stroke-width="2" fill="none"/><circle cx="4" cy="14" r="3.8"/><circle cx="15" cy="5" r="3.6"/><circle cx="26" cy="3" r="2.8"/><circle cx="26" cy="14" r="3"/><circle cx="15" cy="22" r="3.8"/></svg>Chongqing University</strong>
-<nav><a href="#example">Animation</a><a href="#read">Reading guide</a><a href="#cite">Citation</a></nav>
+<span class="venue">AAAI 2027 <em>· Main Track</em></span><nav><a href="#example">Animation</a><a href="#read">Reading guide</a><a href="#cite">Citation</a></nav>
 </header>
 <main>
 <section class="hero">
-<div class="kicker">AAAI 2027  ·  Main Track</div>
+
 <h1>How Far Can Draft Trees Go?</h1>
 <p class="subtitle">Establishing and Approaching the Throughput Oracle in Speculative Decoding</p>
 <div class="authors"><span>Chang Han<sup>*</sup></span><span>Yijie Hu<sup>*</sup></span><span>Wenhan Yu<sup>†</sup></span><span>Songtao Guo<sup>†</sup></span><span>Ziyu Cheng</span><span>JingLing Liu</span></div>
 <small>* Equal contribution &nbsp; · &nbsp; † Corresponding authors</small>
-<div class="actions"><a href="paper.pdf">Extended paper ↗</a><a href="#example">Watch the animation ↓</a><a href="paper.pdf#page=10">Appendices</a><a href="oracle.py" download>Python example ↓</a><a href="https://github.com/ChangHanCQU/DraftTreeOracle">GitHub ↗</a></div>
+<div class="actions"><a href="paper.pdf">Paper ↗</a><a href="#example">Animation ↓</a><a href="paper.pdf#page=10">Appendices</a><a href="oracle.py" download>Example ↓</a><a href="https://github.com/ChangHanCQU/DraftTreeOracle">GitHub ↗</a></div>
 </section>
-<section id="example" tabindex="0" aria-label="Animated guide">
+<section id="example" tabindex="0" aria-label="Interactive demo">
 <div class="row guidebar"><span class="kicker" id="guideLabel"></span><button id="language" type="button">中文讲解</button></div>
 <div id="tabs" role="group" aria-label="Chapters"></div>
 <div class="cinema">
@@ -148,12 +162,12 @@ footer{padding-bottom:36px;color:var(--muted);font-size:13px}
 <noscript>Read Sections 3–4 of the extended paper for the tree example and the Oracle objective. This animation uses JavaScript.</noscript>
 </section>
 <div class="summary">
-<p>Which branches of a draft tree save enough time to justify their cost? We use an offline Oracle to find the best tree for each recorded state, then optimize one shared tree to reuse throughout decoding.</p>
+<p><strong>Which draft tree commits the most tokens per second?</strong> We use an offline Oracle to find the best tree for each recorded state, then optimize one shared tree to reuse throughout decoding.</p>
 <div class="stats"><div><strong>+9.2%</strong><span>Mean throughput gain</span></div><div><strong>+24.4%</strong><span>Largest gain</span></div>
 <small>Frozen tree vs. native EAGLE-3 on H800<br>3 models · 5 workloads · <a href="paper.pdf#page=26">Table 3</a></small></div>
 </div>
 <section class="read" id="read">
-<h2>Inside the extended paper</h2>
+<h2>Reading guide</h2>
 <a href="paper.pdf#page=10">Legal draft trees <span>App. A ↗</span></a>
 <a href="paper.pdf#page=17">Statewise Oracle <span>Algorithm 1 ↗</span></a>
 <a href="paper.pdf#page=18">Shared topologies <span>App. E ↗</span></a>
@@ -499,8 +513,8 @@ function playback(){
 }
 function labels(){
  const s=scenes[scene];
- el.setAttribute('lang',zh?'zh':'en');el.setAttribute('aria-label',tr('Animated guide','动态讲解'));
- byId('guideLabel').textContent=tr('Animated guide','动画导读');
+ el.setAttribute('lang',zh?'zh':'en');el.setAttribute('aria-label',tr('Interactive demo','动态讲解'));
+ byId('guideLabel').textContent=tr('Interactive demo','动画导读');
  byId('language').textContent=tr('中文讲解','English');
  byId('question').textContent=tr(...s[1]);byId('source').textContent=s[4][0]+' ↗';byId('source').href='paper.pdf#page='+s[4][1];
  byId('hL').textContent=tr(...s[2]);byId('hR').textContent=tr(...s[3]);
@@ -581,7 +595,7 @@ el.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',schedule);
 window.addEventListener('resize',()=>{if(!playing)paint()});
-go(0,playing?0:4.2);
+go(0,playing?1.05:4.2);
 new IntersectionObserver(schedule,{threshold:[0,.1,.6]}).observe(byId('stage'));
 window.addEventListener('pageshow',schedule);
 
