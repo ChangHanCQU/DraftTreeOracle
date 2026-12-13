@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "Please cite the AAAI-27 paper when referring to this example."
+type: software
+title: "DraftTreeOracle: A single-state example"
+authors:
+  - family-names: Han
+    given-names: Chang
+  - family-names: Hu
+    given-names: Yijie
+  - family-names: Yu
+    given-names: Wenhan
+  - family-names: Guo
+    given-names: Songtao
+  - family-names: Cheng
+    given-names: Ziyu
+  - family-names: Liu
+    given-names: JingLing
+preferred-citation:
+  type: conference-paper
+  title: "How Far Can Draft Trees Go? Establishing and Approaching the Throughput Oracle in Speculative Decoding"
+  authors:
+    - family-names: Han
+      given-names: Chang
+    - family-names: Hu
+      given-names: Yijie
+    - family-names: Yu
+      given-names: Wenhan
+    - family-names: Guo
+      given-names: Songtao
+    - family-names: Cheng
+      given-names: Ziyu
+    - family-names: Liu
+      given-names: JingLing
+  collection-title: "Proceedings of the Forty-First AAAI Conference on Artificial Intelligence"
+  year: 2027
+  notes: "Forthcoming"
