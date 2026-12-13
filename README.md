@@ -10,14 +10,14 @@
 <p align="center">
   <a href="https://changhancqu.github.io/DraftTreeOracle/"><strong>Project page</strong></a> &nbsp; | &nbsp;
   <a href="paper.pdf">Paper &amp; appendices</a> &nbsp; | &nbsp;
-  <a href="https://changhancqu.github.io/DraftTreeOracle/#example">Interactive demo</a> &nbsp; | &nbsp;
+  <a href="https://changhancqu.github.io/DraftTreeOracle/#example">Oracle walkthrough</a> &nbsp; | &nbsp;
   <a href="https://changhancqu.github.io/DraftTreeOracle/?lang=zh#example">中文动画</a> &nbsp; | &nbsp;
   <a href="#citation">Citation</a>
 </p>
 
-[![Animated example of draft tree growth, verification and throughput](preview.gif)](https://changhancqu.github.io/DraftTreeOracle/#example)
+[![From a draft tree to the throughput Oracle](preview.gif)](https://changhancqu.github.io/DraftTreeOracle/#example)
 
-*Illustrative example. [Explore all seven animations](https://changhancqu.github.io/DraftTreeOracle/#example) or open `index.html` locally.*
+*Selected scenes from the walkthrough. [Follow the nine-step Oracle walkthrough](https://changhancqu.github.io/DraftTreeOracle/#example) or try the [introductory animation](https://changhancqu.github.io/DraftTreeOracle/primer.html#example).*
 
 ## Overview
 
@@ -25,7 +25,20 @@
 
 We use a verification record and a device-time model to find the highest-throughput legal tree for each recorded state. This offline Oracle tells us how much room there is to improve. For deployment, we optimize one tree topology across states and reuse it throughout decoding. Across three models and five workloads on H800, this frozen tree improved throughput over native EAGLE-3 by **9.2% on average** and **up to 24.4%** (Appendix H.5).
 
-## Quick start
+## Selected results
+
+| Question | Result | Evidence |
+|---|---|---|
+| Does one frozen tree speed up decoding? | **+9.2%** mean throughput and **+24.4%** peak over native EAGLE-3 across 15 H800 settings | [Table 3](https://changhancqu.github.io/DraftTreeOracle/paper.pdf#page=26) |
+| How much does the shape matter at the same node budget? | **+18.49%** over the fixed control on 80 matched loop-8 states | [Appendix H.16](https://changhancqu.github.io/DraftTreeOracle/paper.pdf#page=34) |
+| Does the solver recover the optimum? | The same values and trees as exhaustive search in **12/12** small cases | [Solver audit](https://changhancqu.github.io/DraftTreeOracle/paper.pdf#page=29) |
+| How much of the eight-tree value is retained offline? | **94.45%** with one tree and **99.55%** with four, using hindsight assignments | [Appendix H.14](https://changhancqu.github.io/DraftTreeOracle/paper.pdf#page=31) |
+
+## Code availability
+
+The current code is a proof-of-concept demo of the Oracle update. We are preparing the full implementation and will release it after the paper is officially published.
+
+### Run the demo
 
 [oracle.py](oracle.py) illustrates **one Dinkelbach update** from Section 4.2, using three fixed examples. It runs with Python 3 and the standard library. All inputs below are illustrative.
 
@@ -41,7 +54,7 @@ At the same decoding state, suppose each tree has the following expected progres
 | B | 2.34 | 11.5 | 203.48 | +0.132 |
 | C | 2.50 | 13.0 | 192.31 | +0.004 |
 
-Tree B has the largest surplus, so its rate becomes the next target. For example, 2.34 − 192 × 0.0115 = 0.132 tokens. In the second half of **Oracle**, watch the largest surplus fall to zero.
+Tree B has the largest surplus, so its rate becomes the next target. For example, 2.34 − 192 × 0.0115 = 0.132 tokens. The [Oracle walkthrough](https://changhancqu.github.io/DraftTreeOracle/#oracle-solve) illustrates the stopping criterion on a larger example.
 
 This release includes the worked example with fixed inputs. See Section 4.2 for the full optimization method.
 
